@@ -1,0 +1,31 @@
+/* Modelle nur für die Tests (nie auf der Seite): zu jeder Frage plausible Werte und die erwartete Messgröße.
+   x: eingestellte Werte, fest: Werte der konstanten Größen, y(g): Messgröße aus allen Größen */
+const { sin, cos, asin, exp, sqrt, PI, min } = Math, gr = PI / 180;
+module.exports = {
+  lampenkette: { fest: { anzahl: 2, spannung: 6 }, x: { anzahl: [1, 2, 3, 4], spannung: [2, 3, 4, 5, 6] }, y: g => 100 * (g.spannung / g.anzahl / 6) ** .55 },
+  schatten: { fest: { groesse: 5, abstand: 40, schirm: 40 }, x: { groesse: [2, 4, 6, 8, 10], abstand: [20, 30, 40, 50, 70], schirm: [10, 20, 40, 60, 80] }, y: g => g.groesse * (g.abstand + g.schirm) / g.abstand },
+  lochkamera: { fest: { lochgroesse: 1, gegenstandsweite: 40, bildweite: 15, gegenstandsgroesse: 10 }, x: { gegenstandsweite: [20, 30, 40, 60, 80], bildweite: [5, 10, 15, 20, 25], lochgroesse: [.5, 1, 2, 3, 4] }, y: g => g.gegenstandsgroesse * g.bildweite / g.gegenstandsweite },
+  reflexion: { fest: { einfallswinkel: 40, abstand: 20 }, x: { einfallswinkel: [10, 20, 30, 45, 60, 75], abstand: [10, 20, 30, 40] }, y: g => g.einfallswinkel },
+  abkuehlen: { fest: { menge: 200, zeit: 15, start: 60 }, x: { zeit: [0, 5, 10, 15, 20, 30], menge: [50, 100, 200, 300, 400], start: [30, 40, 50, 60] }, y: g => 21 + (g.start - 21) * exp(-g.zeit / (40 * sqrt(g.menge / 200))) },
+  erwaermen: { fest: { zeit: 3, menge: 200, start: 20, leistung: 150 }, x: { zeit: [0, 2, 4, 6, 8, 10, 12], menge: [100, 150, 200, 300, 400] }, y: g => min(100, g.start + g.leistung * g.zeit * 60 * .85 / (4.19 * g.menge)) },
+  magnet: { fest: { anzahl: 1, abstand: 2, klammer: 28 }, x: { abstand: [0, 2, 4, 6, 8], anzahl: [1, 2, 3, 4] }, y: g => 14 * g.anzahl ** .6 * exp(-g.abstand / 4), ganz: true },
+  gewichtskraft: { fest: { masse: 200, hoehe: 100 }, x: { masse: [50, 100, 150, 200, 300], hoehe: [20, 60, 100, 150] }, y: g => 9.81 * g.masse / 1000 },
+  feder: { fest: { kraft: 1, federn: 1 }, x: { kraft: [.5, 1, 1.5, 2, 2.5], federn: [1, 2, 3, 4] }, y: g => 4 * g.kraft * g.federn },
+  hebel: { fest: { kraftarm: 20, lastarm: 10, last: 2 }, x: { kraftarm: [5, 10, 15, 20, 25], last: [.5, 1, 1.5, 2, 3], lastarm: [5, 10, 15, 20] }, y: g => g.last * g.lastarm / g.kraftarm },
+  'volumen-masse': { fest: { temperatur: 20 }, x: { volumen: [5, 10, 20, 30, 40] }, y: g => 2.7 * g.volumen },
+  auftrieb: { fest: { masse: 100, volumen: 35 }, x: { volumen: [10, 20, 30, 40, 50], masse: [50, 75, 100, 125, 150] }, y: g => .00981 * g.volumen },
+  elektromagnet: { fest: { windungen: 100, strom: 1.5 }, x: { strom: [.5, 1, 1.5, 2, 2.5], windungen: [50, 100, 150, 200] }, y: g => .1 * g.strom * g.windungen, ganz: true },
+  brechung: { fest: {}, x: { einfallswinkel: [0, 15, 30, 45, 60, 75] }, y: g => asin(sin(g.einfallswinkel * gr) / 1.49) / gr },
+  linse: { fest: { brennweite: 10, groesse: 3, gegenstandsweite: 30 }, x: { gegenstandsweite: [15, 20, 25, 30, 40, 60], groesse: [1, 2, 3, 4], brennweite: [5, 10, 15, 20] }, y: g => 1 / (1 / g.brennweite - 1 / g.gegenstandsweite) },
+  widerstand: { fest: { spannung: 6, widerstand: 200, anzahl: 1 }, x: { spannung: [2, 4, 6, 8, 10], widerstand: [100, 200, 300, 470, 1000], anzahl: [1, 2, 3, 4] }, y: g => 1000 * g.spannung / g.widerstand / g.anzahl },
+  parallel: { fest: { zweige: 2, spannung: 6, widerstand: 200 }, x: { zweige: [1, 2, 3, 4], spannung: [2, 4, 6, 8, 10], widerstand: [100, 200, 300, 470, 1000] }, y: g => 1000 * g.spannung / g.widerstand * g.zweige },
+  luftblase: { fest: { strecke: 50, neigung: 30, rohr: 10 }, x: { strecke: [20, 40, 60, 80, 100], neigung: [10, 20, 30, 45, 60, 80] }, y: g => g.strecke / (6 + 5 * sin(2 * g.neigung * gr)) },
+  'schiefe-ebene': { fest: { strecke: 100, hoehe: 6, masse: 200 }, x: { strecke: [20, 40, 70, 100, 140], hoehe: [3, 5, 8, 11, 15], masse: [100, 200, 300, 400] }, y: g => sqrt(2 * g.strecke / (981 * g.hoehe / 150)) },
+  'wagen-ziehen': { fest: { strecke: 100, kraft: .2, masse: 500 }, x: { kraft: [.1, .2, .3, .4, .5], masse: [300, 500, 700, 900], strecke: [20, 40, 70, 100, 140] }, y: g => sqrt(2 * g.strecke / 100 * g.masse / 1000 / g.kraft) },
+  nagel: { fest: { hoehe: 40, masse: 100, nagel: 3 }, x: { hoehe: [10, 20, 30, 40, 60], masse: [50, 100, 150, 200] }, y: g => .006 * g.masse * g.hoehe * 3 / g.nagel },
+  flaschenzug: { fest: { seile: 2, last: 5, hubhoehe: 20 }, x: { seile: [1, 2, 3, 4], last: [2, 4, 6, 8, 10], hubhoehe: [10, 20, 30, 40] }, y: g => (g.last + .4) / g.seile },
+  induktion: { fest: { hoehe: 20, windungen: 600, magnete: 1 }, x: { hoehe: [5, 10, 20, 30, 40], windungen: [300, 600, 900, 1200], magnete: [1, 2, 3, 4] }, y: g => .0004 * g.windungen * sqrt(g.hoehe) * g.magnete ** .7 },
+  transformator: { fest: { n1: 600, n2: 600, u1: 4 }, x: { n2: [150, 300, 600, 900, 1200], n1: [300, 600, 900, 1200], u1: [1, 2, 3, 4, 5, 6] }, y: g => .95 * g.u1 * g.n2 / g.n1 },
+  solarzelle: { fest: { abstand: 30, neigung: 0, flaeche: 50 }, x: { abstand: [20, 30, 40, 60, 80], neigung: [0, 20, 40, 60, 80], flaeche: [10, 20, 30, 40, 50] }, y: g => 100 * g.flaeche / 50 * cos(g.neigung * gr) * (30 / g.abstand) ** 2 },
+  fadenpendel: { fest: { laenge: 60, masse: 100, auslenkung: 8 }, x: { laenge: [20, 35, 50, 70, 100], masse: [50, 100, 150, 200], auslenkung: [5, 10, 15, 20] }, y: g => 2 * PI * sqrt(g.laenge / 981) * (1 + (g.auslenkung * gr) ** 2 / 16) },
+};
