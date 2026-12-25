@@ -73,7 +73,7 @@ async function startseite(b, h, dunkel){
   await S.tipp('[data-klasse="9"]'); await S.tipp('a[href="#qr/feder"]'); await warte(150); await S.tipp('[data-q="feder/federn"]'); assert.equal(await S.text('.link'), ONLINE + '#feder/federn'); await S.bild('start_qr');
   await S.js(`(()=>{const s=document.querySelector('select');s.value='leer';s.dispatchEvent(new Event('change'))})()`); await warte(150); await S.tipp('[data-q="leer/sie"]'); assert.equal(await S.text('.link'), ONLINE + '#leer/sie');
   await S.tipp('header a'); await warte(100); assert.equal(await S.js(`document.querySelector('[data-klasse="9"]').getAttribute('aria-pressed')`), 'true');
-  await S.tipp('.themen a[href="#hebel"]'); await warte(200); assert(await S.da('[data-f=kraftarm]'));
+  await S.tipp('.themen a[href="#hebel"]'); await S.tipp('[data-f=kraftarm]');
   await roh('Target.disposeBrowserContext', { browserContextId: ctx });
 }
 await ende([['blanko hoch', () => frei(820, 1180)], ['blanko quer', () => frei(1080, 740)], ['ab 11 hoch, dunkel', () => frei(768, 954, true, true)], ['ab 11 quer', () => frei(1180, 820, false, true)], ['alte Stände', altbestand], ['Startseite', () => startseite(1180, 820)], ['Startseite hoch, dunkel', () => startseite(820, 1180, true)], ['Startseite Handy', () => startseite(390, 740)]]);

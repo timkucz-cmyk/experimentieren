@@ -30,7 +30,7 @@ export async function seite(b, h, dunkel, ctx){
   const mitte = async sel => { const p = await js(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return null;e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,o=document.elementFromPoint(x,y);return{x,y,frei:!!o&&(e.contains(o)||o.contains(e)),b:r.width,h:r.height}})()`); assert(p, 'fehlt: ' + sel); assert(p.frei, 'verdeckt: ' + sel); return p; };
   const touch = (type, x, y) => c('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
   const S = { js, c, targetId,
-    async tipp(sel){ const p = await mitte(sel); await touch('touchStart', p.x, p.y); await touch('touchEnd'); await warte(30); },
+    async tipp(sel){ for(let i = 0; i < 100 && !await S.da(sel); i++) await warte(50); const p = await mitte(sel); await touch('touchStart', p.x, p.y); await touch('touchEnd'); await warte(30); },
     async zieh(punkte){ await touch('touchStart', ...punkte[0]); for(const p of punkte.slice(1)) await touch('touchMove', ...p); await touch('touchEnd'); await warte(90); },
     async stift(punkte){ const m = (type, [x, y], buttons) => c('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons, pointerType: 'pen', force: .6, clickCount: 1 }); await m('mousePressed', punkte[0], 1); for(const p of punkte.slice(1)) await m('mouseMoved', p, 1); await m('mouseReleased', punkte.at(-1), 0); await warte(60); },
     kasten: sel => js(`(()=>{const r=document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect();return[r.x,r.y,r.width,r.height]})()`),
